@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-023314-C9AB-JoshiRustThueMorseInfiniteOddFibers",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Are there infinitely many lengths $n$ for which infinitely many positive odd differences $d$ satisfy $A(d)=n$? In the notation of the paper this asks whether $O_{\\max}(n)=\\infty$ for infinitely many $n$.",
+          "title": "Infinite odd fibers of Thue–Morse progression maxima (Joshi–Rust Question 3.7, second clause)",
+          "value": "The question asks how often an exact global progression maximum recurs along infinitely many positive odd differences. Table 1 gives the first two examples."
+        },
+        "zh": {
+          "statement": "是否有无穷多个长度 $n$，使得有无穷多个正奇数公差 $d$ 满足 $A(d)=n$？用原文记号，即是否有无穷多个 $n$ 满足 $O_{\\max}(n)=\\infty$？",
+          "title": "Thue–Morse 单色等差数列最大长度的无限奇数纤维（Joshi–Rust 问题 3.7 第二问）",
+          "value": "此问考察单色等差数列的精确全局最大长度在无穷多个正奇数公差上反复出现的情形。原文表 1 给出了头两个例子。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gandhar Joshi",
+          "Dan Rust"
+        ],
+        "locator": "arXiv:2501.05830v2, §3.2.1, Question 3.7, second clause, p. 7",
+        "path": "README.md",
+        "prior_credit": "Gandhar Joshi and Dan Rust posed this question and recorded infinite odd fibers at lengths 6 and 7 in Table 1. The cited TrureTuring revision formalizes the affirmative answer for infinitely many lengths. Joshi 与 Rust 提出此问，并在表 1 记录了长度 6 和 7 的无限奇数纤维。所引 TrureTuring 固定版本给出了无穷多个此类长度的形式化证明。",
+        "revision": "9ed61ad5a5429b8991dca3ffc70e79bbec16a47a",
+        "sha256": "7ecd2da7b146a5b442b8760ff337904b034ca8f1e8b6c0e7124c99dd9610ee33"
+      },
+      "state": "preparing",
+      "target_digest": "246c5d7abe20fab32339382419a5c339c94c3ecee32002693f33074539c3d2fd"
+    }
+  }
 }
