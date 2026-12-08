@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Index 0 has parity false and the initial letters are 01101001.",
+      "clause": "thue-morse-word",
+      "conclusion": "The recursion produces the sequence given by the paper's automaton.",
+      "definitions": "Binary recursion begins with false and changes the parity exactly when the current digit is one.",
+      "dependencies": "The frozen definition only uses Nat.binaryRec and Booleans.",
+      "hypotheses": "The alphabet is Boolean, with false for 0 and true for 1.",
+      "nonvacuity": "Each natural index has a binary expansion and receives a letter.",
+      "quantifiers": "The word is defined at each natural index, starting at zero.",
+      "scope_and_credit": "Example 2.10 and Figure 1 give the Thue–Morse word used in Section 3.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length 1 always works at every start, so the vacuous predicate for length 0 leaves all exact maxima positive.",
+      "clause": "monochromatic-progression",
+      "conclusion": "This is Definition 2.2 with either symbol allowed as the first letter.",
+      "definitions": "The sampled index s + j*d runs along the progression and equality to its first letter encodes monochromaticity.",
+      "dependencies": "The predicate uses the frozen Thue–Morse word and natural arithmetic.",
+      "hypotheses": "The surrounding fiber restricts the common difference to positive odd naturals.",
+      "nonvacuity": "Taking L=1 and s=0 gives an attained length for every positive d.",
+      "quantifiers": "Every natural offset j strictly below L is included at an arbitrary natural start s.",
+      "scope_and_credit": "Definition 2.2 specifies the same progression over the word's full domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If no finite maximum exists for a difference, exactMax d n holds for no natural n.",
+      "clause": "attained-global-maximum",
+      "conclusion": "The two conjuncts express the equality A(d)=n of Definition 2.3 for a finite natural length n.",
+      "definitions": "exactMax combines attainment and comparison with every attained length at the same difference.",
+      "dependencies": "The only progression predicate is the frozen monochromatic definition.",
+      "hypotheses": "The same fixed difference d is used throughout and s ranges over the whole infinite word.",
+      "nonvacuity": "The length-1 progression ensures that any exact maximum is positive. Table 1 reports several attained finite lengths.",
+      "quantifiers": "One natural start attains n. The upper bound ranges over every natural start s and every natural length L.",
+      "scope_and_credit": "Definition 2.3 and Remark 2.4 give the greatest length over all starts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty and finite odd fibers do not satisfy the inner condition. The fourth and fifth lengths have finite fibers in Table 1.",
+      "clause": "infinitely-many-infinite-odd-fibers",
+      "conclusion": "Infinitely many values of n satisfy O_max(n)=∞, precisely the second subquestion.",
+      "definitions": "The odd fiber is the set of positive odd d for which the attained global maximum is n. Section 3.2.1 assigns O_max(n)=∞ exactly when this set is infinite.",
+      "dependencies": "The target uses Mathlib Set.Infinite. The pinned TrureTuring result is a proof of the same proposition.",
+      "hypotheses": "The fiber enforces 0 < d and Odd d and uses exact equality of maxima.",
+      "nonvacuity": "Table 1 gives examples at lengths 6 and 7. The fixed Lean solution establishes infinitude of the outer set.",
+      "quantifiers": "The outer Set.Infinite ranges over distinct natural lengths n. For each member, the inner Set.Infinite ranges over distinct natural differences at that same n.",
+      "scope_and_credit": "Gandhar Joshi and Dan Rust posed Question 3.7 in arXiv:2501.05830v2. The pinned TrureTuring declaration establishes the affirmative answer to its second subquestion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2aab2abded57e6b3f7852ba224572efd851bc756668bee5d446ccf12c9091793",
+  "repository": "lean4human/L4H-20261208-023314-C9AB-JoshiRustThueMorseInfiniteOddFibers",
+  "reviewer_operation": "site-review-lphiyGNqScAk3V06S9n5x-uq1AiEMugEvPPCXOIo7fU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Compared arXiv:2501.05830v2, Definitions 2.2–2.3 and Remark 2.4 on page 3, Example 2.10 and Figure 1 on page 4, the definition of O_max on page 6, and Table 1 and Question 3.7 on page 7. The frozen English and Chinese statements agree on both infinitude quantifiers, the restriction to positive odd differences, and attainment and maximality over all starts and both letters. The paper asks the second subquestion as open at this version and reports two example fibers. The fixed TrureTuring result affirmatively proves the complete nested-infinitude proposition.",
+  "source_digest": "7ecd2da7b146a5b442b8760ff337904b034ca8f1e8b6c0e7124c99dd9610ee33",
+  "target_id": "proposition"
+}

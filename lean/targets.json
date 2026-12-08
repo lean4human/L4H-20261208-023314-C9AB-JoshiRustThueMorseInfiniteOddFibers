@@ -24,6 +24,30 @@
           "value": "此问考察单色等差数列的精确全局最大长度在无穷多个正奇数公差上反复出现的情形。原文表 1 给出了头两个例子。"
         }
       },
+      "review": {
+        "boundary_cases": "Difference 1 is included. Length 0 cannot be a maximum because length 1 is always attained. A difference whose progressions have no finite maximum belongs to no fiber at a natural length.",
+        "correspondence": {
+          "conclusion": "The set of natural lengths whose positive odd exact-maximum fiber is infinite is itself infinite.",
+          "correspondence": "Binary digit parity supplies the word. The sampled letters equal the starting letter, and exactMax has both attainment and the bound over every start and length. The two Set.Infinite predicates express the two distinct infinitude quantifiers.",
+          "definitions": "Example 2.10 and Figure 1 determine the Thue–Morse word. Definitions 2.2–2.3 and Remark 2.4 determine monochromatic progressions and their attained global maximum, and Section 3.2.1 defines O_max through the odd-difference fibers.",
+          "hypotheses": "The word is indexed by all nonnegative integers and its letters are Booleans. Each fiber uses only positive odd natural differences. Candidate maximum lengths are natural numbers.",
+          "reviewer": "site-review-lphiyGNqScAk3V06S9n5x-uq1AiEMugEvPPCXOIo7fU",
+          "scope": "Question 3.7, second subquestion in full. The pinned Lean theorem provides the affirmative answer.",
+          "source_statement": "Joshi and Rust, arXiv:2501.05830v2, Section 3.2.1, page 7, Question 3.7, second subquestion asks whether infinitely many values of n have O_max(n)=∞."
+        },
+        "dependencies": "The frozen target imports Mathlib. Its word, progression, exact-maximum relation and full proposition agree definitionally with the pinned TrureTuring declarations.",
+        "domains": "Natural lengths, positive odd natural differences, unrestricted natural starting positions, and both Boolean letters of the infinite Thue–Morse word.",
+        "evidence": {
+          "audit_sha256": "f72e2b6f65ec952cfdace1553ce0696806c83345fbb0742de324a057a973f479",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2aab2abded57e6b3f7852ba224572efd851bc756668bee5d446ccf12c9091793"
+        },
+        "nonvacuity": "Length 1 is always attained for every positive difference. The paper's Table 1 records infinite fibers at 6 and 7, and the fixed TrureTuring result proves infinitely many such lengths.",
+        "preparer": "site-publication-9ed61ad5a5429b8991dca3ffc70e79bbec16a47a",
+        "reviewer": "site-review-lphiyGNqScAk3V06S9n5x-uq1AiEMugEvPPCXOIo7fU",
+        "source_sha256": "7ecd2da7b146a5b442b8760ff337904b034ca8f1e8b6c0e7124c99dd9610ee33",
+        "target_digest": "246c5d7abe20fab32339382419a5c339c94c3ecee32002693f33074539c3d2fd"
+      },
       "source": {
         "authors": [
           "Gandhar Joshi",
@@ -35,7 +59,7 @@
         "revision": "9ed61ad5a5429b8991dca3ffc70e79bbec16a47a",
         "sha256": "7ecd2da7b146a5b442b8760ff337904b034ca8f1e8b6c0e7124c99dd9610ee33"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "246c5d7abe20fab32339382419a5c339c94c3ecee32002693f33074539c3d2fd"
     }
   }
